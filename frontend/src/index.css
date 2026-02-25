@@ -1,0 +1,146 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        @apply font-sans bg-white text-gray-900 overflow-x-hidden;
+    }
+}
+
+@layer utilities {
+    .glass {
+        @apply bg-white/80 backdrop-blur-lg border border-white/50;
+    }
+
+    .glass-intense {
+        @apply bg-white/90 backdrop-blur-xl border border-white/60;
+    }
+
+    .glass-dark {
+        @apply bg-black/80 backdrop-blur-lg border border-white/10 text-white;
+    }
+
+    @keyframes shimmer {
+        0% {
+            transform: translateX(-150%);
+        }
+
+        50% {
+            transform: translateX(150%);
+        }
+
+        100% {
+            transform: translateX(150%);
+        }
+    }
+
+    .animate-shimmer {
+        animation: shimmer 2.5s infinite;
+    }
+
+    .animate-shimmer-fast {
+        animation: shimmer 1.5s infinite linear;
+    }
+
+    /* Custom scrollbar */
+    ::-webkit-scrollbar {
+        width: 8px;
+        height: 8px;
+    }
+
+    ::-webkit-scrollbar-track {
+        @apply bg-gray-100;
+    }
+
+    ::-webkit-scrollbar-thumb {
+        @apply bg-eco-dark rounded;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+        @apply bg-eco-900;
+    }
+
+    /* Leaflet map styling */
+    .leaflet-container {
+        height: 100%;
+        width: 100%;
+        @apply rounded-2xl z-0;
+    }
+
+    /* Level badge styles */
+    .level-badge {
+        @apply relative overflow-hidden;
+    }
+
+    .level-badge::before {
+        content: '';
+        @apply absolute top-0 -left-full w-full h-full;
+        background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+        animation: shimmer 2s infinite;
+    }
+
+    @keyframes shimmer {
+        100% {
+            left: 100%;
+        }
+    }
+
+    /* XP progress bar */
+    .xp-progress {
+        @apply relative overflow-hidden;
+    }
+
+    .xp-progress::after {
+        content: '';
+        @apply absolute top-0 left-0 h-full w-[30%];
+        background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+        animation: loading 1.5s infinite;
+    }
+
+    @keyframes loading {
+        0% {
+            left: -30%;
+        }
+
+        100% {
+            left: 100%;
+        }
+    }
+
+    /* Image upload zone */
+    .upload-zone {
+        @apply border-2 border-dashed border-eco-dark transition-all;
+    }
+
+    .upload-zone:hover {
+        @apply border-eco-500 bg-eco-light;
+    }
+
+    .upload-zone.dragging {
+        @apply border-eco-500 bg-eco-light scale-[1.02];
+    }
+
+    /* Particle effects for gamification */
+    @keyframes particle-float {
+        0% {
+            transform: translateY(0) scale(1);
+            opacity: 1;
+        }
+
+        100% {
+            transform: translateY(-100px) scale(0);
+            opacity: 0;
+        }
+    }
+
+    .particle {
+        animation: particle-float 1s ease-out forwards;
+    }
+}
